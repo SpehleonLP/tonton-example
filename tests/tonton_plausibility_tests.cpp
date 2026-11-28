@@ -141,7 +141,8 @@ const Output* Analyze(const std::string& filename, Env env)
     const Output* result = nullptr;
     if (!holder.files.empty() && holder.files[0].memo && holder.files[0].memo->size() > 0) {
         holder.input.builder = Builder::Factory(holder.files[0].memo->at(0));
-        holder.output = Output::Factory(holder.input);
+        if (holder.input.builder)
+            holder.output = Output::Factory(holder.input);
         result = holder.output.get();
     }
 
@@ -171,7 +172,8 @@ const Output* AnalyzeWithEnv(const std::string& filename, const Environment& env
     const Output* result = nullptr;
     if (!holder.files.empty() && holder.files[0].memo && holder.files[0].memo->size() > 0) {
         holder.input.builder = Builder::Factory(holder.files[0].memo->at(0));
-        holder.output = Output::Factory(holder.input);
+        if (holder.input.builder)
+            holder.output = Output::Factory(holder.input);
         result = holder.output.get();
     }
 
