@@ -7,7 +7,6 @@
 #include "tonton_skinnedmesh.h"
 #include <glm/gtx/matrix_decompose.hpp>
 #include <iostream>
-#include "Support/load_record.h"
 
 using GLTFAttributeData = RTT::GLTFAttributeData;
 
@@ -45,12 +44,14 @@ TonTon::GltfMemo::GltfMemo(std::shared_ptr<const fx::gltf::Document> document_fi
 	
 	for(auto i = 0u; i < meshes.size(); ++i)
 	{
-		load_record record;
-		record.who = "tonton-example";
-		auto primitives = DoDeeDum::GetMesh(*_doc, i, record);
+		DoDeeDum::MeshDefects defects;
+		auto primitives = DoDeeDum::GetMesh(*_doc, i, defects);
 		if(!primitives)
 		{
-			std::cerr << FormatLoadRecord(record);
+			for(auto const& defect : defects)
+			{
+				std::cerr << "mesh " << i << ": " << defect.what << "\n";
+			}
 			continue;
 		}
 		meshes[i] = TonTon::Mesh::Factory(std::move(*primitives));
