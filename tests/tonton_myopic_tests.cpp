@@ -129,7 +129,8 @@ const Output* Analyze(const std::string& filename, Env env)
     const Output* result = nullptr;
     if (!holder.files.empty() && holder.files[0].memo && holder.files[0].memo->size() > 0) {
         holder.input.builder = Builder::Factory(holder.files[0].memo->at(0));
-        holder.output = Output::Factory(holder.input);
+        if (holder.input.builder)
+            holder.output = Output::Factory(holder.input);
         result = holder.output.get();
     }
 
@@ -184,6 +185,8 @@ counted_ptr<const Output> AnalyzeFresh(const std::string& filename,
         return {};
 
     holder.input.builder = Builder::Factory(holder.files[0].memo->at(0));
+    if (!holder.input.builder)
+        return {};
     holder.output = Output::Factory(holder.input);
     return holder.output;
 }

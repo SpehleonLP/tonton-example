@@ -240,6 +240,11 @@ int main(int argc, char* argv[])
         for (auto& armature : armatures) {
             for (auto i = 0u; i < armature.memo->size(); ++i) {
                 input.builder = TonTon::Builder::Factory(armature.memo->at(i));
+                if(!input.builder)
+                {
+                    std::cerr << "Error: no head found in armature " << i << "; skipping\n";
+                    continue;
+                }
                 
                 if(result.count("verbose"))
 					std::cout << *input.builder;
